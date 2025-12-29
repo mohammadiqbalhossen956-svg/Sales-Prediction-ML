@@ -1,0 +1,37 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+
+# 1. Dataset: Ad Spend (X) and Sales (y)
+data = {
+    'Ad_Spend': [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000],
+    'Sales': [15, 25, 35, 42, 55, 62, 75, 82, 95, 105]
+}
+
+df = pd.DataFrame(data)
+
+# 2. Reshaping data for the model
+X = df[['Ad_Spend']] # Independent variable
+y = df['Sales']      # Dependent variable
+
+# 3. Creating and Training the Model
+model = LinearRegression()
+model.fit(X, y)
+
+# 4. Predicting for a new value (e.g., $1200 Ad Spend)
+new_ad_spend = np.array([[1200]])
+predicted_sales = model.predict(new_ad_spend)
+
+print(f"Prediction Result:")
+print(f"If you spend ${new_ad_spend[0][0]} on Ads, Predicted Sales will be: {predicted_sales[0]:.2f} units")
+
+# 5. Visualization
+plt.scatter(X, y, color='blue', label='Actual Data') # Historical data points
+plt.plot(X, model.predict(X), color='red', label='Regression Line') # Prediction line
+plt.title('Sales Prediction using Linear Regression')
+plt.xlabel('Ad Spend ($)')
+plt.ylabel('Sales (Units)')
+plt.legend()
+plt.savefig('sales_prediction.png')
+plt.show()
